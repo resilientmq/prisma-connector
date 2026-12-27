@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-27
+
+### Security
+
+- Update the development dependencies with known vulnerabilities:
+  `vite`, `vitest`, `cross-spawn`, `fast-uri`, `mariadb`, `mysql2`, `effect`,
+  `source-map-js` and `semver`.
+- No change in the published code or in its dependencies.
+
 ### Fixed
 
 - Create a missing package version tag after successful default-branch CI and
