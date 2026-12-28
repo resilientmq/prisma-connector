@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-28
+
+### Fixed
+
+- Return from `claimPublishEvent` the event as stored, so that publishing a
+  pending identity again sends the content stored first. The direct publication
+  now sends the stored JSON, as the pending pass does.
+
 ## [0.1.4] - 2026-12-28
 
 ### Fixed

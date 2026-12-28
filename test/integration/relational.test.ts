@@ -110,6 +110,20 @@ integration(`Prisma 7 ${provider ?? 'relational'} integration`, () => {
         }]);
     });
 
+    it('claims an event published again with the content stored first', async () => {
+        const stores = createPrismaEventStores({client: prisma, namespace: 'relational'});
+        const first: EventMessage = {messageId: 'republished', routingKey: 'order.created', payload: {total: 1}};
+        const second: EventMessage = {...first, routingKey: 'order.changed', payload: {total: 2}};
+        await expect(stores.publisher.saveEventIfNotExists(first)).resolves.toBe(true);
+        await expect(stores.publisher.saveEventIfNotExists(second)).resolves.toBe(false);
+
+        const claim = await stores.publisher.claimPublishEvent({
+            event: second, serviceId: 'publisher', instanceId: 'one', leaseDurationMs: 30_000, now: 1_000
+        });
+
+        expect(claim?.event).toMatchObject({routingKey: 'order.created', payload: {total: 1}});
+    });
+
     it('returns string payloads that look like JSON as strings', async () => {
         const stores = createPrismaEventStores({client: prisma, namespace: 'relational'});
         const payloads = ['123', 'true', 'null', '"quoted"', '{"a":1}', '[1]', 'plain', ''];

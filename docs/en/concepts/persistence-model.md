@@ -23,6 +23,8 @@ A new event is inserted as `PROCESSING` with a lease. When the insert hits the u
 
 ## Outbox
 
+The first content saved under a namespace and `messageId` wins. Publishing it again while it is pending sends the stored event, also in the direct publication.
+
 New events are `PENDING_PUBLICATION`. A publisher changes a ready row to `PUBLISHING` with a new lease and token. A pending pass reads up to 8 times the batch size of candidates, then claims them one at a time, so two replicas do not get the same row. Candidates are ordered by `nextAttemptAt` and `createdAt`; rows that never failed have no `nextAttemptAt` and come first on every database. A confirm moves the row to `PUBLISHED`. A failure moves it to `PUBLICATION_ERROR` with `nextAttemptAt`, and nothing claims it before that time.
 
 > [!WARNING]

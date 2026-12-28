@@ -76,8 +76,17 @@ export class PrismaPublisherEventStore implements DistributedPublisherEventStore
         await Promise.all(updates.map(({event, status}) => this.updateEventStatus(event, status)));
     }
 
-    /** Atomically claims one known outbox event. */
+    /** Atomically claims one known outbox event, and returns it as stored. */
     async claimPublishEvent(request: PublishEventClaimRequest): Promise<ClaimedPublishEvent | null> {
+        const lease = await this.acquireLease(request);
+        if (!lease) return null;
+        const row = await this.outbox.findFirst({where: this.identity(request.event)});
+        return row ? {event: deserializeEvent(asStoredEventRow(row)), ...lease} : null;
+    }
+
+    private async acquireLease(
+        request: PublishEventClaimRequest
+    ): Promise<Omit<ClaimedPublishEvent, 'event'> | null> {
         const fencingToken = randomUUID();
         const leaseExpiresAt = request.now + request.leaseDurationMs;
         const result = await this.outbox.updateMany({
@@ -97,7 +106,7 @@ export class PrismaPublisherEventStore implements DistributedPublisherEventStore
             }
         });
         if (result.count !== 1) return null;
-        return {event: request.event, fencingToken, leaseExpiresAt};
+        return {fencingToken, leaseExpiresAt};
     }
 
     /**
@@ -118,8 +127,8 @@ export class PrismaPublisherEventStore implements DistributedPublisherEventStore
         for (const row of candidates) {
             if (claims.length === request.limit) break;
             const event = deserializeEvent(asStoredEventRow(row));
-            const claim = await this.claimPublishEvent({...request, event});
-            if (claim) claims.push(claim);
+            const lease = await this.acquireLease({...request, event});
+            if (lease) claims.push({event, ...lease});
         }
         return claims;
     }

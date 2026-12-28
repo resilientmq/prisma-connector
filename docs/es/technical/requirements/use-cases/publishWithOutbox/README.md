@@ -23,7 +23,7 @@ Objetivo: guardar cada evento en la base de datos hasta que RabbitMQ lo confirme
 | --- | --- |
 | Actor | Desarrollador |
 | Nivel | Objetivo de usuario |
-| Evidencia | `src/publisher-store.ts:30`, `src/publisher-store.ts:80`, `src/publisher-store.ts:107` |
+| Evidencia | `src/publisher-store.ts:30`, `src/publisher-store.ts:80`, `src/publisher-store.ts:116` |
 
 ## Precondiciones
 
@@ -124,9 +124,9 @@ end
 | --- | --- | --- |
 | `saveEventIfNotExists` | `src/publisher-store.ts:30` | leído |
 | `claimPublishEvent` | `src/publisher-store.ts:80` | leído |
-| `claimPendingEvents` | `src/publisher-store.ts:107` | leído |
-| `completePublishedEvent` | `src/publisher-store.ts:128` | leído |
-| `releasePublishEvent` | `src/publisher-store.ts:147` | leído |
+| `claimPendingEvents` | `src/publisher-store.ts:116` | leído |
+| `completePublishedEvent` | `src/publisher-store.ts:137` | leído |
+| `releasePublishEvent` | `src/publisher-store.ts:156` | leído |
 | `serializeEvent` | `src/internal/serialization.ts:14` | leído |
 
 ## Pruebas
