@@ -1,0 +1,27 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Developer" as A_Developer
+
+rectangle "resilientmq-prisma-connector" {
+  package "Persistence" {
+    usecase "Consume with a stored inbox" as UC_consumeWithInbox
+    usecase "Publish with a stored outbox" as UC_publishWithOutbox
+    usecase "Store metric events" as UC_storeMetrics
+  }
+  package "Schema" {
+    usecase "Add the models to the schema" as UC_installSchema
+    usecase "Check the models" as UC_checkSchema
+  }
+}
+
+A_Developer --> UC_consumeWithInbox
+A_Developer --> UC_publishWithOutbox
+A_Developer --> UC_installSchema
+A_Developer --> UC_checkSchema
+A_Developer --> UC_storeMetrics
+
+@enduml
