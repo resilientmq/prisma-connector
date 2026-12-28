@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- Rewrite the documentation under `docs/`, in English and Spanish, and shorten the README.
+
 ## [0.1.2] - 2026-12-27
 
 ### Security
