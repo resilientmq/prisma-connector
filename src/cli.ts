@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import {existsSync, readdirSync, statSync} from 'node:fs';
 import {dirname, resolve} from 'node:path';
-import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {
     RESILIENTMQ_PRISMA_MODELS,
@@ -10,6 +9,7 @@ import {
     type PrismaSchemaInstallOptions,
     type SupportedPrismaProvider
 } from './schema/index.js';
+import {isEntryPoint} from './internal/entry-point.js';
 
 interface CliOptions {
     command: 'init' | 'check' | 'print' | 'help';
@@ -219,6 +219,6 @@ Options:
 `;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
+if (isEntryPoint(process.argv[1], import.meta.url)) {
     process.exitCode = runCli();
 }

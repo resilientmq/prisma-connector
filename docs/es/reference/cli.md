@@ -4,7 +4,7 @@ summary: Comandos y opciones de resilientmq-prisma.
 order: 20
 ---
 
-Ejecútala con `node node_modules/@resilientmq/prisma-connector/dist/cli.js <comando>`. El paquete declara además el binario `resilientmq-prisma`, que funciona en Windows y [no en Linux ni macOS](page:guides/install-the-schema).
+Ejecútala con `npx resilientmq-prisma <comando>` o con `node node_modules/@resilientmq/prisma-connector/dist/cli.js <comando>`.
 
 | Comando | Qué hace | Código de salida |
 |---|---|---|

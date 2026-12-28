@@ -30,11 +30,9 @@ export function deserializeEvent(row: StoredEventRow): EventMessage {
         && (isValueEnvelope(row.propertiesJson) || isAbsentEnvelope(row.propertiesJson));
     const event: EventMessage = {
         messageId: row.messageId,
-        payload: decodeJson(
-            legacyEnvelope && isValueEnvelope(row.payloadJson)
-                ? envelopeValue(row.payloadJson)
-                : row.payloadJson
-        )
+        payload: legacyEnvelope && isValueEnvelope(row.payloadJson)
+            ? envelopeValue(row.payloadJson)
+            : row.payloadJson
     };
     if (row.type !== null && row.type !== undefined) event.type = row.type;
     if (row.routingKey !== null && row.routingKey !== undefined) event.routingKey = row.routingKey;
@@ -42,7 +40,7 @@ export function deserializeEvent(row: StoredEventRow): EventMessage {
         const storedProperties = legacyEnvelope && isValueEnvelope(row.propertiesJson)
             ? envelopeValue(row.propertiesJson)
             : row.propertiesJson;
-        event.properties = decodeJson(storedProperties) as NonNullable<EventMessage['properties']>;
+        event.properties = storedProperties as NonNullable<EventMessage['properties']>;
     }
     if (row.status !== null && row.status !== undefined) event.status = row.status;
     return event;
@@ -85,17 +83,6 @@ function jsonValue(value: unknown, field: string): unknown {
         const detail = error instanceof Error ? `: ${error.message}` : '';
         throw new TypeError(`Event ${field} is not JSON serializable${detail}`, {cause: error});
     }
-}
-
-function decodeJson(value: unknown): unknown {
-    if (typeof value === 'string') {
-        try {
-            return JSON.parse(value);
-        } catch {
-            return value;
-        }
-    }
-    return value;
 }
 
 function isValueEnvelope(value: unknown): value is {value: unknown} {

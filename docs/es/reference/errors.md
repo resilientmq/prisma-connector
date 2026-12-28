@@ -7,6 +7,7 @@ order: 40
 | Mensaje | Causa |
 |---|---|
 | `Prisma event store namespace must not be empty` | `namespace` en blanco |
+| `Prisma event store namespace must be a string` | `/v8` |
 | `Prisma client does not expose the required model delegate "…"` | El cliente no tiene el modelo |
 | `Event payload is not JSON serializable…` | `TypeError`. También para `properties` |
 | `Invalid Unix timestamp: …` | `RangeError` |

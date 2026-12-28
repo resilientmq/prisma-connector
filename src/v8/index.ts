@@ -91,6 +91,9 @@ export class Prisma8PostgresEventStoreFactory {
 
     /** Resolves the configured contract namespace and ResilientMQ collections. */
     constructor(options: Prisma8EventStoreOptions) {
+        if (typeof options.namespace !== 'string') {
+            throw new Error('Prisma event store namespace must be a string');
+        }
         const databaseNamespace = options.databaseNamespace ?? 'public';
         const models = options.client.orm[databaseNamespace];
         if (!models) throw new Error(`Prisma 8 client does not expose the "${databaseNamespace}" namespace`);

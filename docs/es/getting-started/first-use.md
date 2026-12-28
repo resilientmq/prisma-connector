@@ -15,7 +15,7 @@ Necesitas RabbitMQ, por ejemplo `docker run -d -p 5672:5672 rabbitmq:4-managemen
    npm install -D prisma@7 typescript@6 @types/node @types/better-sqlite3
    ```
 
-2. Crea `prisma/schema.prisma`. Deja el bloque `datasource` en primer lugar (ver [Solución de problemas](page:guides/troubleshooting)).
+2. Crea `prisma/schema.prisma`.
 
    ```prisma
    datasource db {

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-28
+
+### Fixed
+
+- Run the `resilientmq-prisma` binary on Linux and macOS. Executed through the
+  package manager link, it did nothing and exited with code 0.
+- Read the database provider from the `datasource` block, so that a `generator`
+  block declared first is no longer mistaken for it.
+- Return stored strings unchanged. A string payload such as `"123"` came back as
+  the number `123`.
+- Reject a `namespace` that is not a string in the Prisma 8 entry point.
+
 ### Documentation
 
 - Rewrite the documentation under `docs/`, in English and Spanish, and shorten the README.

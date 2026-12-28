@@ -111,8 +111,7 @@ function detectProvider(schemaPath: string, source: string): SupportedPrismaProv
             if (resolve(sibling) !== resolve(schemaPath)) sources.push(readFileSync(sibling, 'utf8'));
         }
     }
-    const match = /\bprovider\s*=\s*"([^"]+)"/.exec(sources.join('\n'));
-    const provider = match?.[1];
+    const provider = readDatasourceProvider(sources.join('\n'));
     if (!provider) return undefined;
     if (provider === 'postgresql' || provider === 'mysql' || provider === 'sqlite') return provider;
     if (provider === 'mongodb') {
@@ -184,6 +183,33 @@ function scanTopLevelModels(source: string): Map<string, ModelBlock> {
         cursor = end + 1;
     }
     return models;
+}
+
+function readDatasourceProvider(source: string): string | undefined {
+    let cursor = 0;
+    while (cursor < source.length) {
+        cursor = skipTrivia(source, cursor);
+        const keyword = readIdentifier(source, cursor);
+        if (!keyword) {
+            cursor += 1;
+            continue;
+        }
+        cursor = keyword.end;
+        const name = readIdentifier(source, skipTrivia(source, cursor));
+        if (!name) continue;
+        const opening = skipTrivia(source, name.end);
+        if (source[opening] !== '{') continue;
+        const end = findClosingBrace(source, opening);
+        if (keyword.value === 'datasource') {
+            const body = source.slice(opening + 1, end).replace(
+                /("(?:[^"\\]|\\.)*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+                (_match, literal: string | undefined) => literal ?? ''
+            );
+            return /(?:^|\n)\s*provider\s*=\s*"([^"]+)"/.exec(body)?.[1];
+        }
+        cursor = end + 1;
+    }
+    return undefined;
 }
 
 function validateOwnedModels(models: Map<string, ModelBlock>, options: PrismaSchemaInstallOptions): void {
