@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-28
+
+### Fixed
+
+- Claim pending events in the same order on every database: rows without
+  `nextAttemptAt` come first, also on PostgreSQL, which placed them last.
+- Run `prisma format` and `prisma migrate dev` when the application path has a
+  space on Windows. `resilientmq-prisma` now starts the Prisma CLI of the
+  application with Node.js, without a shell.
+
 ## [0.1.3] - 2026-12-28
 
 ### Fixed

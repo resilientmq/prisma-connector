@@ -23,7 +23,7 @@ Goal: know, for instance in CI, that the schema still has the models.
 | --- | --- |
 | Actor | Developer |
 | Level | User goal |
-| Evidence | `src/cli.ts:122` |
+| Evidence | `src/cli.ts:131` |
 
 ## Preconditions
 
@@ -84,7 +84,7 @@ state "checkSchema" as checkSchema {
 
 | Element | Location | Verified |
 | --- | --- | --- |
-| `checkSchema` | `src/cli.ts:122` | read |
+| `checkSchema` | `src/cli.ts:131` | read |
 | `validateOwnedModels` | `src/schema/update-schema.ts:215` | read |
 
 ## Tests

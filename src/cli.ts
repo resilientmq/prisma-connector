@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {existsSync, readdirSync, statSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
 import {dirname, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {
@@ -55,13 +55,22 @@ export class LocalPrismaCommandExecutor implements PrismaCommandExecutor {
     /** Creates an executor rooted at the supplied application directory. */
     constructor(private readonly cwd = process.cwd()) {}
 
-    /** Runs an application-local Prisma command synchronously. */
+    /** Runs an application-local Prisma command synchronously with the current Node.js executable. */
     execute(args: string[]): void {
-        const binary = resolve(this.cwd, 'node_modules', '.bin', process.platform === 'win32' ? 'prisma.cmd' : 'prisma');
-        if (!existsSync(binary)) throw new Error('Prisma CLI is not installed in the application');
-        const result = spawnSync(binary, args, {cwd: this.cwd, stdio: 'inherit', shell: process.platform === 'win32'});
+        const result = spawnSync(process.execPath, [this.resolveEntry(), ...args], {cwd: this.cwd, stdio: 'inherit'});
         if (result.error) throw result.error;
         if (result.status !== 0) throw new Error(`Prisma ${args[0]} failed with exit code ${result.status ?? 'unknown'}`);
+    }
+
+    private resolveEntry(): string {
+        const directory = resolve(this.cwd, 'node_modules', 'prisma');
+        const manifest = resolve(directory, 'package.json');
+        if (existsSync(manifest)) {
+            const {bin} = JSON.parse(readFileSync(manifest, 'utf8')) as {bin?: string | Record<string, string>};
+            const entry = typeof bin === 'string' ? bin : bin?.prisma;
+            if (entry && existsSync(resolve(directory, entry))) return resolve(directory, entry);
+        }
+        throw new Error('Prisma CLI is not installed in the application');
     }
 }
 

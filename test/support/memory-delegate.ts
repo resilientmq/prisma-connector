@@ -103,8 +103,9 @@ function applyData(row: Row, data: Row): void {
 
 function compareRows(left: Row, right: Row, orders: Row[]): number {
     for (const order of orders) {
-        const [field, direction] = Object.entries(order)[0] ?? [];
+        const [field, value] = Object.entries(order)[0] ?? [];
         if (!field) continue;
+        const direction = value && typeof value === 'object' ? (value as Row).sort : value;
         const a = comparable(left[field]);
         const b = comparable(right[field]);
         if (a === b) continue;

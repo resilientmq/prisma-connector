@@ -101,6 +101,37 @@ describe('resilientmq-prisma CLI', () => {
         expect(commandExecutor.execute).toHaveBeenCalledWith(['format', '--schema', schemaDirectory]);
     });
 
+    it('runs the application Prisma CLI from a path with spaces, without a shell', () => {
+        const directory = join(mkdtempSync(join(tmpdir(), 'resilientmq-cli-')), 'my app');
+        const packageDirectory = join(directory, 'node_modules', 'prisma');
+        const binDirectory = join(directory, 'node_modules', '.bin');
+        const received = join(directory, 'received.json');
+        mkdirSync(join(packageDirectory, 'build'), {recursive: true});
+        mkdirSync(binDirectory);
+        writeFileSync(join(packageDirectory, 'package.json'), JSON.stringify({bin: {prisma: 'build/index.js'}}));
+        writeFileSync(
+            join(packageDirectory, 'build', 'index.js'),
+            "require('node:fs').writeFileSync('received.json', JSON.stringify(process.argv.slice(2)));\n"
+        );
+        writeFileSync(join(binDirectory, 'prisma'), '#!/bin/sh\nexit 1\n');
+        writeFileSync(join(binDirectory, 'prisma.cmd'), '@exit /b 1\r\n');
+        const args = ['format', '--schema', join(directory, 'schema.prisma'), '--name', 'a & b'];
+
+        new LocalPrismaCommandExecutor(directory).execute(args);
+
+        expect(JSON.parse(readFileSync(received, 'utf8'))).toEqual(args);
+    });
+
+    it('accepts a Prisma package that declares a single binary path', () => {
+        const directory = mkdtempSync(join(tmpdir(), 'resilientmq-cli-'));
+        const packageDirectory = join(directory, 'node_modules', 'prisma');
+        mkdirSync(packageDirectory, {recursive: true});
+        writeFileSync(join(packageDirectory, 'package.json'), JSON.stringify({bin: 'cli.js'}));
+        writeFileSync(join(packageDirectory, 'cli.js'), 'process.exit(3);\n');
+
+        expect(() => new LocalPrismaCommandExecutor(directory).execute(['format'])).toThrow(/exit code 3/);
+    });
+
     it('reports injected command failures and a missing application Prisma binary', () => {
         const directory = mkdtempSync(join(tmpdir(), 'resilientmq-cli-'));
         const schema = join(directory, 'schema.prisma');

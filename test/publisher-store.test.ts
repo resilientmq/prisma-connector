@@ -104,6 +104,20 @@ describe('PrismaPublisherEventStore', () => {
         expect(await store.getEvent(event('one'))).toBeNull();
     });
 
+    it('asks for never attempted events first on every database', async () => {
+        const delegate = new MemoryPrismaDelegate();
+        const findMany = vi.spyOn(delegate, 'findMany');
+        const store = new PrismaPublisherEventStore(delegate, 'orders');
+
+        await store.claimPendingEvents({
+            serviceId: 'publisher', instanceId: 'one', limit: 1, leaseDurationMs: 100, now: 1_000
+        });
+
+        expect(findMany).toHaveBeenCalledWith(expect.objectContaining({
+            orderBy: [{nextAttemptAt: {sort: 'asc', nulls: 'first'}}, {createdAt: 'asc'}]
+        }));
+    });
+
     it('returns no claims for an empty batch request', async () => {
         const store = new PrismaPublisherEventStore(new MemoryPrismaDelegate(), 'orders');
         await expect(store.claimPendingEvents({

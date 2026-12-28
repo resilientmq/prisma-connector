@@ -23,7 +23,7 @@ Goal: have the models of the connector in the Prisma schema of the application.
 | --- | --- |
 | Actor | Developer |
 | Level | User goal |
-| Evidence | `src/cli.ts:86`, `src/schema/update-schema.ts:79` |
+| Evidence | `src/cli.ts:95`, `src/schema/update-schema.ts:79` |
 
 ## Preconditions
 
@@ -91,7 +91,7 @@ state "installSchema" as installSchema {
 
 | Element | Location | Verified |
 | --- | --- | --- |
-| `run` | `src/cli.ts:86` | read |
+| `run` | `src/cli.ts:95` | read |
 | `resolvePrismaSchemaPath` | `src/schema/update-schema.ts:67` | read |
 | `preparePrismaSchemaUpdate` | `src/schema/update-schema.ts:79` | read |
 | `updatePrismaSchema` | `src/schema/update-schema.ts:124` | read |
@@ -101,4 +101,4 @@ state "installSchema" as installSchema {
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
 | TC-009 A partial schema is refused | A1 | `test/schema.test.ts:32` | passed |
-| TC-010 Command failures are reported | A2 | `test/cli.test.ts:104` | passed |
+| TC-010 Command failures are reported | A2 | `test/cli.test.ts:135` | passed |

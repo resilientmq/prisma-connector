@@ -23,7 +23,7 @@ Objetivo: saber, por ejemplo en la integración continua, que el esquema sigue t
 | --- | --- |
 | Actor | Desarrollador |
 | Nivel | Objetivo de usuario |
-| Evidencia | `src/cli.ts:122` |
+| Evidencia | `src/cli.ts:131` |
 
 ## Precondiciones
 
@@ -84,7 +84,7 @@ state "checkSchema" as checkSchema {
 
 | Elemento | Ubicación | Verificado |
 | --- | --- | --- |
-| `checkSchema` | `src/cli.ts:122` | leído |
+| `checkSchema` | `src/cli.ts:131` | leído |
 | `validateOwnedModels` | `src/schema/update-schema.ts:215` | leído |
 
 ## Pruebas
