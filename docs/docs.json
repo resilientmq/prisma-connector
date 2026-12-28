@@ -1,0 +1,12 @@
+{
+  "kind": "package",
+  "slug": "resilientmq-prisma-connector",
+  "title": {
+    "en": "ResilientMQ Prisma connector",
+    "es": "Conector Prisma de ResilientMQ"
+  },
+  "summary": {
+    "en": "Inbox and outbox for ResilientMQ on PostgreSQL, MySQL, MariaDB and SQLite through Prisma, with leases, fencing tokens and a schema command.",
+    "es": "Inbox y outbox para ResilientMQ en PostgreSQL, MySQL, MariaDB y SQLite mediante Prisma, con leases, tokens de fencing y un comando para el esquema."
+  }
+}
