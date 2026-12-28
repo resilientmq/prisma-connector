@@ -23,7 +23,7 @@ Goal: keep each event in the database until RabbitMQ confirms it.
 | --- | --- |
 | Actor | Developer |
 | Level | User goal |
-| Evidence | `src/publisher-store.ts:30`, `src/publisher-store.ts:80`, `src/publisher-store.ts:107` |
+| Evidence | `src/publisher-store.ts:30`, `src/publisher-store.ts:80`, `src/publisher-store.ts:116` |
 
 ## Preconditions
 
@@ -124,9 +124,9 @@ end
 | --- | --- | --- |
 | `saveEventIfNotExists` | `src/publisher-store.ts:30` | read |
 | `claimPublishEvent` | `src/publisher-store.ts:80` | read |
-| `claimPendingEvents` | `src/publisher-store.ts:107` | read |
-| `completePublishedEvent` | `src/publisher-store.ts:128` | read |
-| `releasePublishEvent` | `src/publisher-store.ts:147` | read |
+| `claimPendingEvents` | `src/publisher-store.ts:116` | read |
+| `completePublishedEvent` | `src/publisher-store.ts:137` | read |
+| `releasePublishEvent` | `src/publisher-store.ts:156` | read |
 | `serializeEvent` | `src/internal/serialization.ts:14` | read |
 
 ## Tests

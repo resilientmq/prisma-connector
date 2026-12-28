@@ -85,6 +85,30 @@ describe('PrismaPublisherEventStore', () => {
         })).resolves.not.toBeNull();
     });
 
+    it('claims a known event with the content that is stored', async () => {
+        const store = new PrismaPublisherEventStore(new MemoryPrismaDelegate(), 'orders');
+        await store.saveEvent({...event('one'), routingKey: 'order.created'});
+        const again: EventMessage = {messageId: 'one', routingKey: 'order.changed', payload: {total: 2}};
+        await expect(store.saveEventIfNotExists(again)).resolves.toBe(false);
+
+        const claim = await store.claimPublishEvent({
+            event: again, serviceId: 'publisher', instanceId: 'one', leaseDurationMs: 100, now: 1_000
+        });
+
+        expect(claim?.event).toMatchObject({routingKey: 'order.created', payload: {messageId: 'one'}});
+    });
+
+    it('returns no claim when the event is deleted right after the lease', async () => {
+        const delegate = new MemoryPrismaDelegate();
+        const store = new PrismaPublisherEventStore(delegate, 'orders');
+        await store.saveEvent(event('one'));
+        vi.spyOn(delegate, 'findFirst').mockResolvedValue(null);
+
+        await expect(store.claimPublishEvent({
+            event: event('one'), serviceId: 'publisher', instanceId: 'one', leaseDurationMs: 100, now: 1_000
+        })).resolves.toBeNull();
+    });
+
     it('isolates identical message IDs in different namespaces', async () => {
         const delegate = new MemoryPrismaDelegate();
         const first = new PrismaPublisherEventStore(delegate, 'orders');

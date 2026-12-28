@@ -150,6 +150,19 @@ describe('Prisma 7 SQLite integration', () => {
         expect(new Set(claimed)).toHaveLength(40);
     });
 
+    it('claims an event published again with the content stored first', async () => {
+        const first: EventMessage = {messageId: 'republished', routingKey: 'order.created', payload: {total: 1}};
+        const second: EventMessage = {...first, routingKey: 'order.changed', payload: {total: 2}};
+        await expect(stores.publisher.saveEventIfNotExists(first)).resolves.toBe(true);
+        await expect(stores.publisher.saveEventIfNotExists(second)).resolves.toBe(false);
+
+        const claim = await stores.publisher.claimPublishEvent({
+            event: second, serviceId: 'publisher', instanceId: 'one', leaseDurationMs: 30_000, now: 1_000
+        });
+
+        expect(claim?.event).toMatchObject({routingKey: 'order.created', payload: {total: 1}});
+    });
+
     it('claims never attempted events before released ones', async () => {
         const owner = {serviceId: 'publisher', instanceId: 'one', leaseDurationMs: 30_000};
         const released: EventMessage = {messageId: 'released', payload: {}};
