@@ -23,7 +23,7 @@ Un evento nuevo se inserta como `PROCESSING` con un lease. Cuando la inserción 
 
 ## Outbox
 
-Los eventos nuevos están en `PENDING_PUBLICATION`. Un publicador cambia una fila lista a `PUBLISHING` con un lease y un token nuevos. Una pasada de pendientes lee hasta 8 veces el tamaño del lote en candidatos y los reclama de uno en uno, para que dos réplicas no reciban la misma fila. Una confirmación pasa la fila a `PUBLISHED`. Un fallo la pasa a `PUBLICATION_ERROR` con `nextAttemptAt`, y nada la reclama antes de esa hora.
+Los eventos nuevos están en `PENDING_PUBLICATION`. Un publicador cambia una fila lista a `PUBLISHING` con un lease y un token nuevos. Una pasada de pendientes lee hasta 8 veces el tamaño del lote en candidatos y los reclama de uno en uno, para que dos réplicas no reciban la misma fila. Los candidatos se ordenan por `nextAttemptAt` y `createdAt`; las filas que nunca fallaron no tienen `nextAttemptAt` y van primero en todas las bases de datos. Una confirmación pasa la fila a `PUBLISHED`. Un fallo la pasa a `PUBLICATION_ERROR` con `nextAttemptAt`, y nada la reclama antes de esa hora.
 
 > [!WARNING]
 > La pasada de pendientes reclama todas las filas pendientes del namespace. Los publicadores con destinos distintos necesitan namespaces distintos.

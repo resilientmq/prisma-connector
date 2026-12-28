@@ -29,10 +29,10 @@ export interface Prisma8FieldAccessor {
     isNull(): Prisma8Expression;
 
     /** Ascending order expression. */
-    asc(): unknown;
+    asc(options?: {nulls?: 'first' | 'last'}): unknown;
 
     /** Descending order expression. */
-    desc(): unknown;
+    desc(options?: {nulls?: 'first' | 'last'}): unknown;
 }
 
 /** Structural Prisma 8 model collection required by the experimental bridge. */
@@ -166,9 +166,13 @@ class Prisma8Delegate implements PrismaModelDelegate {
             : this.collection;
         const orderBy = Array.isArray(args.orderBy) ? args.orderBy : args.orderBy ? [args.orderBy] : [];
         for (const item of orderBy) {
-            const [field, direction] = Object.entries(item as Record<string, unknown>)[0] ?? [];
+            const [field, value] = Object.entries(item as Record<string, unknown>)[0] ?? [];
             if (!field) continue;
-            query = query.orderBy(model => direction === 'desc' ? model[field]!.desc() : model[field]!.asc());
+            const {sort, nulls} = typeof value === 'object'
+                ? value as {sort?: unknown; nulls?: 'first' | 'last'}
+                : {sort: value, nulls: undefined};
+            const options = nulls ? {nulls} : undefined;
+            query = query.orderBy(model => sort === 'desc' ? model[field]!.desc(options) : model[field]!.asc(options));
         }
         if (typeof args.take === 'number') query = query.limit(Math.max(0, args.take));
         return query;

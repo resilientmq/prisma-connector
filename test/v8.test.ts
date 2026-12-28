@@ -58,6 +58,32 @@ describe('Prisma 8 experimental bridge', () => {
         })).resolves.toBe(true);
     });
 
+    it('keeps the null placement of the pending order', async () => {
+        const outbox = new MemoryPrisma8Collection([], 'outbox');
+        const orders: unknown[] = [];
+        vi.spyOn(MemoryPrisma8Collection.prototype, 'orderBy').mockImplementation(order => {
+            orders.push(order(accessors()));
+            return outbox;
+        });
+        const store = new Prisma8PostgresEventStoreFactory({
+            client: {orm: {public: {ResilientMqInboxEvent: outbox, ResilientMqOutboxEvent: outbox}}},
+            namespace: 'v8',
+            operators: {
+                and: (...expressions) => ({op: 'and', expressions}) as Expression,
+                or: (...expressions) => ({op: 'or', expressions}) as Expression
+            }
+        }).createPublisherStore();
+
+        await store.claimPendingEvents({
+            serviceId: 'publisher', instanceId: 'one', limit: 1, leaseDurationMs: 100, now: 1_000
+        });
+
+        expect(orders).toEqual([
+            {field: 'nextAttemptAt', direction: 'asc', nulls: 'first'},
+            {field: 'createdAt', direction: 'asc'}
+        ]);
+    });
+
     it('rejects an identity partition that is not a string', () => {
         const client = {orm: {public: {ResilientMqInboxEvent: {}, ResilientMqOutboxEvent: {}}}};
         for (const namespace of [undefined, null, 1]) {
@@ -185,8 +211,8 @@ function accessors(): Record<string, Prisma8FieldAccessor> {
             in: (value: unknown[]) => ({op: 'in', field, value}),
             lte: (value: unknown) => ({op: 'lte', field, value}),
             isNull: () => ({op: 'null', field}),
-            asc: () => ({field, direction: 'asc'}),
-            desc: () => ({field, direction: 'desc'})
+            asc: (options?: {nulls?: 'first' | 'last'}) => ({field, direction: 'asc', ...options}),
+            desc: (options?: {nulls?: 'first' | 'last'}) => ({field, direction: 'desc', ...options})
         })
     });
 }

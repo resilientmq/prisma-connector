@@ -100,7 +100,10 @@ export class PrismaPublisherEventStore implements DistributedPublisherEventStore
         return {event: request.event, fencingToken, leaseExpiresAt};
     }
 
-    /** Claims a bounded batch without allowing two replicas to own the same row. */
+    /**
+     * Claims a bounded batch without allowing two replicas to own the same row. Rows without
+     * `nextAttemptAt` come first on every database.
+     */
     async claimPendingEvents(request: PublishClaimRequest): Promise<ClaimedPublishEvent[]> {
         if (request.limit <= 0) return [];
         const candidates = await this.outbox.findMany({
@@ -108,7 +111,7 @@ export class PrismaPublisherEventStore implements DistributedPublisherEventStore
                 namespace: this.namespace,
                 OR: this.claimableConditions(request.now)
             },
-            orderBy: [{nextAttemptAt: 'asc'}, {createdAt: 'asc'}],
+            orderBy: [{nextAttemptAt: {sort: 'asc', nulls: 'first'}}, {createdAt: 'asc'}],
             take: request.limit * 8
         });
         const claims: ClaimedPublishEvent[] = [];

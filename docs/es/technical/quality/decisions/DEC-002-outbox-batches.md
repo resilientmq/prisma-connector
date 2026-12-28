@@ -18,6 +18,6 @@ Una pasada lee hasta ocho veces el tamaño del lote en candidatas, ordenadas por
 ## Consecuencias
 
 - Una candidata perdida se salta.
-- La posición de los `nextAttemptAt` vacíos al ordenar depende de la base de datos.
+- Las filas sin `nextAttemptAt` van primero en todas las bases de datos.
 - La pasada reserva todas las filas listas del namespace: cada destino necesita el suyo.
 - La reserva de un evento conocido devuelve el evento pasado a `publish()`, así que se envía ese y no la fila guardada.

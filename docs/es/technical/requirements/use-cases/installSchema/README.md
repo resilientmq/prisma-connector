@@ -23,7 +23,7 @@ Objetivo: tener los modelos del conector en el esquema Prisma de la aplicación.
 | --- | --- |
 | Actor | Desarrollador |
 | Nivel | Objetivo de usuario |
-| Evidencia | `src/cli.ts:86`, `src/schema/update-schema.ts:79` |
+| Evidencia | `src/cli.ts:95`, `src/schema/update-schema.ts:79` |
 
 ## Precondiciones
 
@@ -91,7 +91,7 @@ state "installSchema" as installSchema {
 
 | Elemento | Ubicación | Verificado |
 | --- | --- | --- |
-| `run` | `src/cli.ts:86` | leído |
+| `run` | `src/cli.ts:95` | leído |
 | `resolvePrismaSchemaPath` | `src/schema/update-schema.ts:67` | leído |
 | `preparePrismaSchemaUpdate` | `src/schema/update-schema.ts:79` | leído |
 | `updatePrismaSchema` | `src/schema/update-schema.ts:124` | leído |
@@ -101,4 +101,4 @@ state "installSchema" as installSchema {
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
 | TC-009 Se rechaza un esquema parcial | A1 | `test/schema.test.ts:32` | superada |
-| TC-010 Se informa de los fallos del comando | A2 | `test/cli.test.ts:104` | superada |
+| TC-010 Se informa de los fallos del comando | A2 | `test/cli.test.ts:135` | superada |
