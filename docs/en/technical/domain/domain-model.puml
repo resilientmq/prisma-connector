@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+hide circle
+skinparam linetype polyline
+top to bottom direction
+class "ResilientMqInboxEvent" as Inbox {
+  namespace
+  serviceId
+  messageId
+  status
+}
+class "ResilientMqOutboxEvent" as Outbox {
+  namespace
+  messageId
+  status
+  nextAttemptAt
+}
+class "Lease" as Lease {
+  instanceId
+  fencingToken
+  leaseExpiresAt
+}
+class "ResilientMqMetricEvent" as Metric {
+  namespace
+  name
+  timestamp
+}
+Inbox "1" -down- "0..1" Lease
+Outbox "1" -down- "0..1" Lease
+Lease -[hidden]down- Metric
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+top to bottom direction
+rectangle "Tu aplicación" as App
+rectangle "PrismaEventStoreFactory" as Factory
+rectangle "Consumidor y publicador\n(@resilientmq/core)" as Core
+rectangle "Stores de inbox y outbox" as Store
+rectangle "PrismaMetricsSink" as Metrics
+rectangle "Cliente Prisma de tu aplicación" as Client
+database "SQL" as Db
+rectangle "resilientmq-prisma" as Cli
+rectangle "schema.prisma" as Schema
+App -down-> Factory
+App -down-> Core
+Factory -down-> Store
+Factory -down-> Metrics
+Core -down-> Store
+Store -down-> Client
+Metrics -down-> Client
+Client -down-> Db
+App -right-> Cli
+Cli -down-> Schema
+@enduml

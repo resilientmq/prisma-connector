@@ -27,6 +27,7 @@
   "files": [
     "dist",
     "docs",
+    "!docs/*/technical",
     "prisma",
     "CHANGELOG.md",
     "README.md",

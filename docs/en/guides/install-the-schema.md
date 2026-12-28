@@ -22,7 +22,7 @@ The models match your provider: `JSONB` on PostgreSQL, `TEXT` and `LONGTEXT` for
 node node_modules/@resilientmq/prisma-connector/dist/cli.js init --metrics --inbox-table app_event_inbox --outbox-table app_event_outbox --metrics-table app_resilience_metrics
 ```
 
-The model names and the client delegates do not change.
+The model names and the client delegates do not change. Pass these options when the models are added: if a model already maps to another table, the command stops and changes nothing.
 
 ## Migrate
 

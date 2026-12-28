@@ -1,5 +1,16 @@
 {
   "kind": "package",
+  "standard": {
+    "external": [
+      "technical"
+    ],
+    "paths": {
+      "reference/commands": "reference/cli"
+    },
+    "skip": {
+      "reference/configuration": "The options of the factory are in reference/api and the options of the command in reference/cli."
+    }
+  },
   "slug": "resilientmq-prisma-connector",
   "title": {
     "en": "ResilientMQ Prisma connector",

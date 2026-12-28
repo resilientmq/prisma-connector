@@ -10,12 +10,13 @@ node node_modules/@resilientmq/prisma-connector/dist/cli.js init
 
 ## Documentation
 
-- [Documentation](docs/en/index.md) ([Spanish](docs/es/index.md))
-- [First use](docs/en/getting-started/first-use.md)
-- [Add the models to your schema](docs/en/guides/install-the-schema.md)
-- [Choose a connector](docs/en/guides/choose-a-connector.md)
-- [API](docs/en/reference/api.md), [command line](docs/en/reference/cli.md) and [models](docs/en/reference/schema.md)
-- [Troubleshooting](docs/en/guides/troubleshooting.md)
+- [Documentation](https://docs.didactika.org/en/packages/resilientmq-prisma-connector/) ([Spanish](https://docs.didactika.org/es/packages/resilientmq-prisma-connector/))
+- [First use](https://docs.didactika.org/en/packages/resilientmq-prisma-connector/getting-started/first-use/)
+- [Add the models to your schema](https://docs.didactika.org/en/packages/resilientmq-prisma-connector/guides/install-the-schema/)
+- [Choose a connector](https://docs.didactika.org/en/packages/resilientmq-prisma-connector/guides/choose-a-connector/)
+- [API](https://docs.didactika.org/en/packages/resilientmq-prisma-connector/reference/api/), [command line](https://docs.didactika.org/en/packages/resilientmq-prisma-connector/reference/cli/) and [models](https://docs.didactika.org/en/packages/resilientmq-prisma-connector/reference/schema/)
+- [Troubleshooting](https://docs.didactika.org/en/packages/resilientmq-prisma-connector/guides/troubleshooting/)
+- [Technical documentation](https://docs.didactika.org/en/packages/resilientmq-prisma-connector/technical/)
 - [Changelog](CHANGELOG.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md), [CI and publishing](.github/workflows/README.md)
 
 ## Development
