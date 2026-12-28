@@ -190,4 +190,33 @@ model ResilientMqOutboxEvent {
         expect(() => preparePrismaSchemaUpdate(invalidModel)).toThrow(/Invalid Prisma model/);
         expect(() => preparePrismaSchemaUpdate(invalidComment)).toThrow(/Unterminated block comment/);
     });
+
+    it('reads the provider from the datasource block, not from a generator declared before it', () => {
+        const directory = mkdtempSync(join(tmpdir(), 'resilientmq-prisma-'));
+        const schema = join(directory, 'schema.prisma');
+        writeFileSync(schema, `// provider = "sqlserver"
+generator client {
+  provider = "prisma-client"
+  output   = "../generated"
+}
+
+datasource db {
+  // provider = "mongodb"
+  url      = "postgresql://localhost/app"
+  provider = "postgresql"
+}
+`);
+
+        expect(preparePrismaSchemaUpdate(schema).after).toContain('payloadJson    Json @db.JsonB');
+    });
+
+    it('finds the datasource in a sibling file and ignores generators and look-alike fields', () => {
+        const directory = mkdtempSync(join(tmpdir(), 'resilientmq-prisma-'));
+        const target = join(directory, 'resilientmq.prisma');
+        writeFileSync(join(directory, 'a-generator.prisma'), 'generator client {\n  provider = "prisma-client"\n}\n');
+        writeFileSync(join(directory, 'b-models.prisma'), 'model Note {\n  id String @id\n  datasource String @default("datasource x {")\n}\n');
+        writeFileSync(join(directory, 'c-source.prisma'), 'datasource db { provider = "mysql" }\n');
+
+        expect(preparePrismaSchemaUpdate(target).after).toContain('errorMessage   String?  @db.Text');
+    });
 });

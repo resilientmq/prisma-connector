@@ -4,10 +4,7 @@ summary: Instalar, comprobar y desplegar los modelos.
 order: 20
 ---
 
-Los comandos de abajo ejecutan el fichero de la CLI con `node`. Funciona en todos los sistemas.
-
-> [!WARNING]
-> En Linux y macOS, `npx resilientmq-prisma` no hace nada y termina con código 0 en la versión 0.1.2. Una comprobación en integración continua pasaría sin comprobar nada. Usa la forma con `node`.
+Los comandos de abajo ejecutan el fichero de la CLI con `node`. `npx resilientmq-prisma` hace lo mismo.
 
 ## Añadir los modelos
 

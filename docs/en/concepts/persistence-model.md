@@ -42,8 +42,7 @@ The payload and the AMQP properties are stored as JSON values, not as text and n
 
 The values must be serializable to JSON. A `Date` comes back as a string.
 
-> [!WARNING]
-> A payload that is a **string** holding valid JSON is parsed when it is read back. For example, the string `"123"` returns as the number `123`. A deferred publication then sends the changed value. Send objects as payloads.
+A string is returned as the same string, also when it holds JSON text such as `"123"`.
 
 ## Metric rows
 

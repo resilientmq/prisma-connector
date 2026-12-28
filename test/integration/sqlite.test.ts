@@ -192,6 +192,15 @@ describe('Prisma 7 SQLite integration', () => {
         }]);
     });
 
+    it('returns string payloads that look like JSON as strings', async () => {
+        const payloads = ['123', 'true', 'null', '"quoted"', '{"a":1}', '[1]', 'plain', ''];
+        for (const [index, payload] of payloads.entries()) {
+            const event: EventMessage = {messageId: `string-${index}`, payload};
+            await stores.publisher.saveEvent(event);
+            await expect(stores.publisher.getEvent(event)).resolves.toHaveProperty('payload', payload);
+        }
+    });
+
     it('stores payloads and properties as direct JSON values', async () => {
         const direct: EventMessage = {
             messageId: 'direct-json',

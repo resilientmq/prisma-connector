@@ -29,6 +29,6 @@ export function createConsumer(db: Prisma8ClientLike): ResilientConsumer {
 }
 ```
 
-`databaseNamespace` es el esquema de los modelos, `public` por defecto. Aquí no se valida el valor de `namespace`, así que no pases uno vacío.
+`databaseNamespace` es el esquema de los modelos, `public` por defecto. El valor de `namespace` debe ser una cadena. A diferencia del punto de entrada estable, este acepta un valor en blanco, así que no lo pases.
 
 El paquete admite `@prisma/orm-postgres` `>=8.0.0-0 <9`. Sus pruebas usan un sustituto del cliente de Prisma 8, así que pruébalo con tu base de datos y fija versiones exactas.

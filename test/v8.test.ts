@@ -58,6 +58,15 @@ describe('Prisma 8 experimental bridge', () => {
         })).resolves.toBe(true);
     });
 
+    it('rejects an identity partition that is not a string', () => {
+        const client = {orm: {public: {ResilientMqInboxEvent: {}, ResilientMqOutboxEvent: {}}}};
+        for (const namespace of [undefined, null, 1]) {
+            expect(() => createPrisma8PostgresEventStores({
+                client, namespace, operators: {}
+            } as unknown as Parameters<typeof createPrisma8PostgresEventStores>[0])).toThrow(/namespace must be a string/);
+        }
+    });
+
     it('rejects missing namespaces and contract models', () => {
         const operators = {
             and: (...expressions: Prisma8Expression[]) => ({op: 'and', expressions}),

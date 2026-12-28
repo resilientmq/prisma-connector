@@ -94,6 +94,16 @@ integration(`Prisma 7 ${provider ?? 'relational'} integration`, () => {
         }]);
     });
 
+    it('returns string payloads that look like JSON as strings', async () => {
+        const stores = createPrismaEventStores({client: prisma, namespace: 'relational'});
+        const payloads = ['123', 'true', 'null', '"quoted"', '{"a":1}', '[1]', 'plain', ''];
+        for (const [index, payload] of payloads.entries()) {
+            const event: EventMessage = {messageId: `string-${index}`, payload};
+            await stores.publisher.saveEvent(event);
+            await expect(stores.publisher.getEvent(event)).resolves.toHaveProperty('payload', payload);
+        }
+    });
+
     it('round-trips a top-level JSON null payload', async () => {
         const stores = createPrismaEventStores({client: prisma, namespace: 'relational'});
         const event: EventMessage = {messageId: 'relational-json-null', payload: null};

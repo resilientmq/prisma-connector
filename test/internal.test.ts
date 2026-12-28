@@ -31,7 +31,7 @@ describe('Prisma value conversion', () => {
 
     it('omits absent optional event fields', () => {
         expect(serializeEvent({messageId: 'minimal', payload: null})).not.toHaveProperty('propertiesJson');
-        expect(deserializeEvent({messageId: 'minimal', payloadJson: 'null'})).toEqual({
+        expect(deserializeEvent({messageId: 'minimal', payloadJson: null})).toEqual({
             messageId: 'minimal',
             payload: null
         });
@@ -61,6 +61,17 @@ describe('Prisma value conversion', () => {
             payload: {value: {nested: true}},
             properties: {headers: {direct: true}}
         });
+    });
+
+    it('keeps stored strings as strings, including inside legacy envelopes', () => {
+        for (const payload of ['123', 'true', 'null', '{"a":1}']) {
+            expect(deserializeEvent({messageId: 'text', payloadJson: payload}).payload).toBe(payload);
+            expect(deserializeEvent({
+                messageId: 'legacy-text',
+                payloadJson: {value: payload},
+                propertiesJson: {absent: true}
+            }).payload).toBe(payload);
+        }
     });
 
     it('serializes bounded errors and empty error state', () => {

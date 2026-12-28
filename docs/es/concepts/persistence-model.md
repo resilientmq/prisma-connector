@@ -42,8 +42,7 @@ El payload y las propiedades AMQP se guardan como valores JSON, no como texto ni
 
 Los valores deben poder serializarse a JSON. Un `Date` vuelve como cadena.
 
-> [!WARNING]
-> Un payload que sea una **cadena** con JSON válido se interpreta al leerlo. Por ejemplo, la cadena `"123"` vuelve como el número `123`. Una publicación diferida envía entonces el valor cambiado. Envía objetos como payload.
+Una cadena vuelve como la misma cadena, también cuando contiene texto JSON como `"123"`.
 
 ## Filas de métricas
 
