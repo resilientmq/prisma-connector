@@ -11,11 +11,11 @@ sourceOfTruth: code
 
 | ID | Requisito | Prioridad | Origen | Confirmado por | Casos de uso |
 | --- | --- | --- | --- | --- | --- |
-| RF-001 | Reservar y registrar los eventos consumidos | Obligatorio | código | observado | consumeWithInbox |
-| RF-002 | Guardar, reservar y cerrar los eventos a publicar | Obligatorio | código | observado | publishWithOutbox |
-| RF-003 | Añadir los modelos a un esquema Prisma | Obligatorio | código | observado | installSchema |
-| RF-004 | Comprobar los modelos de un esquema | Obligatorio | código | observado | checkSchema |
-| RF-005 | Guardar eventos de métricas | Obligatorio | código | observado | storeMetrics |
+| RF-001 | Reservar y registrar los eventos consumidos | Obligatorio | código | código publicado | consumeWithInbox |
+| RF-002 | Guardar, reservar y cerrar los eventos a publicar | Obligatorio | código | código publicado | publishWithOutbox |
+| RF-003 | Añadir los modelos a un esquema Prisma | Obligatorio | código | código publicado | installSchema |
+| RF-004 | Comprobar los modelos de un esquema | Obligatorio | código | código publicado | checkSchema |
+| RF-005 | Guardar eventos de métricas | Obligatorio | código | código publicado | storeMetrics |
 
 ## No funcionales
 
