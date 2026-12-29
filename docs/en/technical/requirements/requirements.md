@@ -11,11 +11,11 @@ sourceOfTruth: code
 
 | ID | Requirement | Priority | Origin | Confirmed by | Use cases |
 | --- | --- | --- | --- | --- | --- |
-| RF-001 | Claim and record consumed events | Must | code | observed | consumeWithInbox |
-| RF-002 | Store, claim and complete events to publish | Must | code | observed | publishWithOutbox |
-| RF-003 | Add the models to a Prisma schema | Must | code | observed | installSchema |
-| RF-004 | Check the models of a schema | Must | code | observed | checkSchema |
-| RF-005 | Store metric events | Must | code | observed | storeMetrics |
+| RF-001 | Claim and record consumed events | Must | code | released code | consumeWithInbox |
+| RF-002 | Store, claim and complete events to publish | Must | code | released code | publishWithOutbox |
+| RF-003 | Add the models to a Prisma schema | Must | code | released code | installSchema |
+| RF-004 | Check the models of a schema | Must | code | released code | checkSchema |
+| RF-005 | Store metric events | Must | code | released code | storeMetrics |
 
 ## Non-functional
 
