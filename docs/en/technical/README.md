@@ -41,4 +41,3 @@ How `@resilientmq/prisma-connector` is built, for whoever changes it. It covers 
 - [Domain model](./domain/README.md) and [glossary](./domain/glossary.md)
 - [Requirements and use cases](./requirements/README.md)
 - Decisions: [conditional updates](./quality/decisions/DEC-001-conditional-updates.md), [outbox batches](./quality/decisions/DEC-002-outbox-batches.md), [the schema of the application](./quality/decisions/DEC-003-application-owned-schema.md)
-- [Open questions](./quality/open-questions.md)

@@ -41,4 +41,3 @@ Cómo está construido `@resilientmq/prisma-connector`, para quien lo modifica. 
 - [Modelo de dominio](./domain/README.md) y [glosario](./domain/glossary.md)
 - [Requisitos y casos de uso](./requirements/README.md)
 - Decisiones: [actualizaciones condicionales](./quality/decisions/DEC-001-conditional-updates.md), [lotes del outbox](./quality/decisions/DEC-002-outbox-batches.md), [el esquema de la aplicación](./quality/decisions/DEC-003-application-owned-schema.md)
-- [Preguntas abiertas](./quality/open-questions.md)
